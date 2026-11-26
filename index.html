@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zwizo Car - Location de voitures à Laâyoune</title>
+    <meta name="google-site-verification" content="h1CyG5vmRk23Rm9oQrPdK7776VZzAR-lCiaiJdS-wDQ" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <a href="#accueil" class="logo">
+                🚙 Zwizo <span>car</span>
+            </a>
+
+            <nav class="nav">
+                <a href="#accueil">Accueil</a>
+                <a href="#service">Service</a>
+                <a href="#voitures">Nos voitures</a>
+                <a href="#reservation">Réservation</a>
+               <a href="#contacte">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="accueil" class="hero">
+        <div class="container hero-content">
+            <h1>Louez la voiture idéale avec <span>Zwizo car</span></h1>
+            <p>Des véhicules récents, des prix clairs et raisonnables, et un service rapide à Laâyoune.</p>
+            <a href="#reservation" class="btn">Réserver maintenant</a>
+        </div>
+    </section>
+
+    <section id="service" class="container section">
+        <h2>Pourquoi nous choisir ?</h2>
+        <div class="grid">
+            <div class="card service"><span>💰</span><h3>Prix avantageux</h3><p>Tarifs transparents, sans frais cachés.</p></div>
+            <div class="card service"><span>🛡️</span><h3>Assurance incluse</h3><p>Roulez en toute sécurité et sérénité.</p></div>
+            <div class="card service"><span>⌛</span><h3>Service rapide</h3><p>Réservation et remise des clés en quelques minutes.</p></div>
+            <div class="card service"><span>📞</span><h3>Assistance 24h/24</h3><p>Une équipe disponible à tout moment.</p></div>
+        </div>
+    </section>
+
+   <section id="voitures" class="section alt">
+    <div class="container">
+        <h2 class="H4">Nos voitures</h2>
+        <div class="grid">
+
+            <article class="card car">
+                <div class="media">
+                    <img src="peugeo-e-208.jpg" alt="Peugeot 208">
+                    <video src="peugeot-208.mp4" muted loop playsinline preload="metadata"></video>
+                </div>
+                <div class="info">
+                    <h3>Peugeot 208</h3>
+                    <p>5 places · Boîte manuelle · Essence 1.2 PureTech</p>
+                    <p class="price">250DH<small>/Jour</small></p>
+                    <a href="#reservation" class="btn">Réserver</a>
+                </div>
+            </article>
+
+            <article class="card car">
+                <div class="media">
+                    <img src="dacia-logan.jpg" alt="Dacia Logan 2023">
+                    <video src="dacia-logan.mp4" muted loop playsinline preload="metadata"></video>
+                </div>
+                <div class="info">
+                    <h3>Dacia Logan 2023</h3>
+                    <p>5 places · Manuelle · Essence</p>
+                    <p class="price">250DH<small>/Jour</small></p>
+                    <a href="#reservation" class="btn">Réserver</a>
+                </div>
+            </article>
+
+            <article class="card car">
+                <div class="media">
+                    <img src="2022-Hyundai-Tucson.webp" alt="Hyundai Tucson 2022">
+                    <video src="hyundai-tucson.mp4" muted loop playsinline preload="metadata"></video>
+                </div>
+                <div class="info">
+                    <h3>Hyundai Tucson 2022</h3>
+                    <p>5 places · Automatique · Diesel</p>
+                    <p class="price">700DH<small>/Jour</small></p>
+                    <a href="#reservation" class="btn">Réserver</a>
+                </div>
+            </article>
+
+            <article class="card car">
+                <div class="media">
+                    <img src="hundai.webp" alt="Hyundai Accent 2026">
+                    <video src="hyundai-accent.mp4" muted loop playsinline preload="metadata"></video>
+                </div>
+                <div class="info">
+                    <h3>Hyundai Accent 2026</h3>
+                    <p>5 places · Automatique · Essence 1.5 MPi 115 CV</p>
+                    <p class="price">350DH<small>/Jour</small></p>
+                    <a href="#reservation" class="btn">Réserver</a>
+                </div>
+            </article>
+
+            <article class="card car">
+                <div class="media">
+                    <img src="clio.jpg" alt="Renault Clio 5">
+                    <video src="clio5.mp4" muted loop playsinline preload="metadata"></video>
+                </div>
+                <div class="info">
+                    <h3>Clio 5</h3>
+                    <p>5 places · Manuelle · Essence</p>
+                    <p class="price">275DH<small>/Jour</small></p>
+                    <a href="#reservation" class="btn">Réserver</a>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+    <section id="reservation" class="container section">
+        <h2 class="R1">Réserver une voiture</h2>
+        <form class="form" id="form-commande">
+            <label>Nom complet
+                <input type="text" name="Nom" required placeholder="Obligatoire">
+            </label>
+
+            <label>Téléphone
+                <input type="tel" name="Téléphone" required pattern="0[5-7][0-9]{8}" placeholder="0612345678">
+            </label>
+
+            <label>Voiture
+                <select name="Voiture">
+    <option>Peugeot 208</option>
+    <option>Dacia Logan 2023</option>
+    <option>Hyundai Tucson 2022</option>
+    <option>Hyundai Accent 2026</option>
+    <option>Clio 5</option>
+</select>
+            </label>
+
+            <label>Date de départ
+                <input type="date" name="Date de départ" required>
+            </label>
+
+            <label>Date de retour
+                <input type="date" name="Date de retour" required>
+            </label>
+
+            <label>Localisation de livraison
+                <input type="text" id="localisation" name="Localisation" placeholder="Ex : Hay Al Wahda, Laâyoune" required>
+            </label>
+            <button type="button" id="btn-position" class="btn-position">📍 Utiliser ma position</button>
+            <small id="position-msg"></small>
+
+            <button type="submit" class="btn">Envoyer la demande</button>
+        </form>
+    </section>
+
+    <script src="script.js"></script>
+
+<footer class="footer" id="contacte">
+    <div class="footer-container">
+
+        <div class="footer-info">
+            <h2>Zwizo<span>car</span></h2>
+            <p>Votre partenaire pour la location
+            de voitures en toute simplicité.</p>
+        </div>
+
+        <div class="footer-info">
+            <h3>Localisation</h3>
+            <p>📍 Laayoune, Maroc</p>
+           
+        </div>
+
+        <div class="footer-info">
+            <h3>Contact</h3>
+            <p>📞 Téléphone : 07 79 08 48 60</p>
+            <p>✉️ Email : contact@elharkatiziyad7@gmail.com</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Zwizo-car - Tous droits réservés</p>
+    </div>
+</footer>
+</body>
+</html>
