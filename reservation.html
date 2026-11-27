@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réserver une voiture - Zwizo Car</title>
+    <meta name="description" content="Réservez votre voiture de location à Laâyoune avec Zwizo Car. Confirmation rapide sur WhatsApp.">
+    <meta name="theme-color" content="#0b1d3a">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="reservation.css">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo"><img src="logo-header.png" alt="Zwizo Car"></a>
+            <nav class="nav" aria-label="Menu principal">
+                <a href="index.html#accueil">Accueil</a>
+                <a href="index.html#service">Services</a>
+                <a href="index.html#voitures">Nos voitures</a>
+                <a href="reservation.html" class="actif">Réservation</a>
+                <a href="index.html#contacte">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="resa">
+        <div class="container">
+            <div class="resa-head">
+                <h1>Réserver une voiture</h1>
+                <p>Remplissez le formulaire. Nous vérifions la disponibilité et nous vous confirmons sur WhatsApp.</p>
+            </div>
+
+            <div class="resa-layout">
+                <form class="resa-form" id="form-commande">
+
+                    <div class="step">
+                        <div class="step-title"><span>1</span> Voiture et dates</div>
+                        <label>Voiture
+                            <select name="Voiture" id="voiture">
+                                <option value="Peugeot 208" data-prix="250" data-img="peugeo-e-208.jpg">Peugeot 208 · 250 DH/jour</option>
+                                <option value="Dacia Logan 2023" data-prix="250" data-img="dacia-logan.jpg">Dacia Logan 2023 · 250 DH/jour</option>
+                                <option value="Hyundai Tucson 2022" data-prix="700" data-img="2022-Hyundai-Tucson.webp">Hyundai Tucson 2022 · 700 DH/jour</option>
+                                <option value="Hyundai Accent 2026" data-prix="350" data-img="hundai.webp">Hyundai Accent 2026 · 350 DH/jour</option>
+                                <option value="Clio 5" data-prix="275" data-img="clio.jpg">Clio 5 · 275 DH/jour</option>
+                            </select>
+                        </label>
+                        <div class="row2">
+                            <label>Date de départ
+                                <input type="date" name="Date de départ" id="depart" required>
+                            </label>
+                            <label>Date de retour
+                                <input type="date" name="Date de retour" id="retour" required>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-title"><span>2</span> Vos informations</div>
+                        <div class="row2">
+                            <label>Nom complet
+                                <input type="text" name="Nom" required placeholder="Votre nom" autocomplete="name">
+                            </label>
+                            <label>Téléphone
+                                <input type="tel" name="Téléphone" required pattern="0[5-7][0-9]{8}" placeholder="0612345678" autocomplete="tel">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-title"><span>3</span> Livraison</div>
+                        <label>Lieu de livraison
+                            <input type="text" id="localisation" name="Localisation" placeholder="Ex : Hay Al Wahda, Laâyoune" required>
+                        </label>
+                        <button type="button" id="btn-position" class="btn-position">📍 Utiliser ma position</button>
+                        <small id="position-msg"></small>
+                        <label>Remarques (facultatif)
+                            <textarea name="Remarques" rows="3" placeholder="Heure de livraison, siège bébé, autre demande..."></textarea>
+                        </label>
+                    </div>
+
+                    <input type="hidden" name="Durée" id="champ-duree">
+                    <input type="hidden" name="Total estimé" id="champ-total">
+
+                    <button type="submit" class="btn btn-submit">Envoyer la demande sur WhatsApp</button>
+                </form>
+
+                <aside class="resa-summary">
+                    <img id="sum-img" src="peugeo-e-208.jpg" alt="">
+                    <div class="sum-body">
+                        <h3 id="sum-nom">Peugeot 208</h3>
+                        <p class="sum-prix" id="sum-prix">250 DH / jour</p>
+                        <div class="sum-line"><span>Durée</span><b id="sum-duree">—</b></div>
+                        <div class="sum-line sum-total"><span>Total estimé</span><b id="sum-total">—</b></div>
+                        <p class="sum-note">Estimation selon les dates choisies. Le prix final est confirmé avec vous sur WhatsApp.</p>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>&copy; 2026 Zwizo Car - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/212779084860?text=Bonjour%2C%20je%20voudrais%20r%C3%A9server%20une%20voiture." class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+
+        <div class="merci" id="merci" hidden>
+        <div class="merci-box">
+            <div class="merci-ico">✅</div>
+            <h3>Merci !</h3>
+            <p>Votre demande est prête. WhatsApp va s'ouvrir : appuyez sur « Envoyer » pour la transmettre. Si rien ne se passe, utilisez le bouton ci-dessous.</p>
+            <a id="merci-lien" href="#" class="btn">Ouvrir WhatsApp</a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
