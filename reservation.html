@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -5,17 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Réserver une voiture - Zwizo Car</title>
     <meta name="description" content="Réservez votre voiture de location à Laâyoune avec Zwizo Car. Confirmation rapide sur WhatsApp.">
-    <meta name="theme-color" content="#0b1d3a">
+    <meta name="theme-color" content="#7a0f1f">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="reservation.css">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
-
 <body>
     <header>
         <div class="container">
             <a href="index.html" class="logo"><img src="logo-header.png" alt="Zwizo Car"></a>
-            <nav class="nav" aria-label="Menu principal">
+            <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+            <nav class="nav" id="navMenu" aria-label="Menu principal">
                 <a href="index.html#accueil">Accueil</a>
                 <a href="index.html#service">Services</a>
                 <a href="index.html#voitures">Nos voitures</a>
@@ -34,14 +35,13 @@
 
             <div class="resa-layout">
                 <form class="resa-form" id="form-commande">
-
                     <div class="step">
                         <div class="step-title"><span>1</span> Voiture et dates</div>
                         <label>Voiture
                             <select name="Voiture" id="voiture">
                                 <option value="Peugeot 208" data-prix="250" data-img="peugeo-e-208.jpg">Peugeot 208 · 250 DH/jour</option>
                                 <option value="Dacia Logan 2023" data-prix="250" data-img="dacia-logan.jpg">Dacia Logan 2023 · 250 DH/jour</option>
-                                <option value="Hyundai Tucson 2022" data-prix="700" data-img="2022-Hyundai-Tucson.webp">Hyundai Tucson 2022 · 700 DH/jour</option>
+                                <option value="Hyundai Tucson 2022" data-prix="450" data-img="2022-Hyundai-Tucson.webp">Hyundai Tucson 2022 · 450 DH/jour</option>
                                 <option value="Hyundai Accent 2026" data-prix="350" data-img="hundai.webp">Hyundai Accent 2026 · 350 DH/jour</option>
                                 <option value="Clio 5" data-prix="275" data-img="clio.jpg">Clio 5 · 275 DH/jour</option>
                             </select>
@@ -80,14 +80,24 @@
                         </label>
                     </div>
 
+                    <div class="mobile-summary">
+                        <img id="mobile-sum-img" src="peugeo-e-208.jpg" alt="Peugeot 208">
+                        <div class="sum-body">
+                            <h3 id="mobile-sum-nom">Peugeot 208</h3>
+                            <p class="sum-prix" id="mobile-sum-prix">250 DH / jour</p>
+                            <div class="sum-line"><span>Durée</span><b id="mobile-sum-duree">—</b></div>
+                            <div class="sum-line sum-total"><span>Total estimé</span><b id="mobile-sum-total">—</b></div>
+                            <p class="sum-note">Estimation selon les dates choisies. Le prix final est confirmé avec vous sur WhatsApp.</p>
+                        </div>
+                    </div>
+
                     <input type="hidden" name="Durée" id="champ-duree">
                     <input type="hidden" name="Total estimé" id="champ-total">
-
                     <button type="submit" class="btn btn-submit">Envoyer la demande sur WhatsApp</button>
                 </form>
 
                 <aside class="resa-summary">
-                    <img id="sum-img" src="peugeo-e-208.jpg" alt="">
+                    <img id="sum-img" src="peugeo-e-208.jpg" alt="Peugeot 208">
                     <div class="sum-body">
                         <h3 id="sum-nom">Peugeot 208</h3>
                         <p class="sum-prix" id="sum-prix">250 DH / jour</p>
@@ -108,7 +118,7 @@
 
     <a href="https://wa.me/212779084860?text=Bonjour%2C%20je%20voudrais%20r%C3%A9server%20une%20voiture." class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
 
-        <div class="merci" id="merci" hidden>
+    <div class="merci" id="merci" hidden>
         <div class="merci-box">
             <div class="merci-ico">✅</div>
             <h3>Merci !</h3>

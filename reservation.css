@@ -1,79 +1,437 @@
-/* Logo header (au cas où) */
-.logo img { height: 56px; width: auto; display: block; }
-.nav a.actif { color: #f4a300; }
 
-/* Page réservation */
-.resa { background: #f2f5fa; padding: 50px 0 70px; }
-.resa-head { text-align: center; margin-bottom: 32px; }
-.resa-head h1 { color: #0b1d3a; font-size: 34px; margin-bottom: 8px; }
-.resa-head p { color: #555; }
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-.resa-layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: 28px; align-items: start; }
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f3f3;
+    color: #292323;
+}
+
+header {
+    background: #641b2e;
+    color: white;
+    padding: 15px 6%;
+}
+
+header .container {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo img {
+    display: block;
+    max-width: 170px;
+    max-height: 55px;
+    object-fit: contain;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.nav a:hover,
+.nav a.actif {
+    color: #f1c5ce;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.resa {
+    padding: 45px 0;
+}
+
+.resa > .container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.resa-head {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.resa-head h1 {
+    color: #641b2e;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.resa-head p {
+    color: #71676a;
+    line-height: 1.6;
+}
+
+.resa-layout {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
 
 .resa-form {
-    background: #fff; border-radius: 16px; padding: 28px;
-    box-shadow: 0 6px 24px rgba(11, 29, 58, .1); display: grid; gap: 26px;
+    background: white;
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
 }
-.step { display: grid; gap: 14px; }
-.step-title { display: flex; align-items: center; gap: 10px; font-weight: bold; font-size: 18px; color: #0b1d3a; }
+
+.step {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.step-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #641b2e;
+    font-size: 19px;
+    font-weight: bold;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eee3e7;
+}
+
 .step-title span {
-    width: 28px; height: 28px; border-radius: 50%; background: #f4a300; color: #0b1d3a;
-    display: inline-flex; align-items: center; justify-content: center; font-size: 14px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #641b2e;
+    color: white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
 }
-.resa-form label { display: grid; gap: 6px; font-size: 13px; font-weight: bold; color: #0b1d3a; }
-.resa-form input, .resa-form select, .resa-form textarea {
-    width: 100%; padding: 13px 14px; font-size: 16px; font-family: inherit;
-    border: 1.5px solid #dde3ee; border-radius: 10px; background: #f8f9fc; color: #222;
-    transition: border-color .2s, box-shadow .2s, background .2s;
-}
-.resa-form textarea { resize: vertical; }
-.resa-form input:focus, .resa-form select:focus, .resa-form textarea:focus {
-    outline: none; border-color: #f4a300; background: #fff; box-shadow: 0 0 0 4px rgba(244, 163, 0, .18);
-}
-.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.resa-form .btn-position { justify-self: start; }
-.btn-submit { width: 100%; padding: 16px; font-size: 17px; border-radius: 10px; text-align: center; }
 
-/* Résumé */
+.step label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #4b3038;
+    font-weight: bold;
+}
+
+.step input,
+.step select,
+.step textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d8cbd0;
+    border-radius: 7px;
+    font-size: 15px;
+    font-family: inherit;
+    background: white;
+    color: #292323;
+    outline: none;
+}
+
+.step input:focus,
+.step select:focus,
+.step textarea:focus {
+    border-color: #641b2e;
+    box-shadow: 0 0 0 2px rgba(100, 27, 46, 0.1);
+}
+
+.step textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.row2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.btn-position {
+    align-self: flex-start;
+    background: #f4e8ec;
+    color: #641b2e;
+    border: 1px solid #e5cbd4;
+    border-radius: 7px;
+    padding: 11px 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-position:hover {
+    background: #ead5dc;
+}
+
+#position-msg {
+    color: #641b2e;
+    font-size: 13px;
+}
+
 .resa-summary {
-    background: #fff; border-radius: 16px; overflow: hidden;
-    box-shadow: 0 6px 24px rgba(11, 29, 58, .1); position: sticky; top: 90px;
-}
-.resa-summary img { width: 100%; height: 200px; object-fit: cover; display: block; }
-.sum-body { padding: 20px; }
-.sum-body h3 { color: #0b1d3a; font-size: 20px; }
-.sum-prix { color: #e63946; font-weight: bold; margin-bottom: 12px; }
-.sum-line { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee; color: #444; }
-.sum-total { font-size: 18px; color: #0b1d3a; border-bottom: none; }
-.sum-total b { font-size: 22px; }
-.sum-note { font-size: 12px; color: #777; margin-top: 8px; }
-
-/* Bande "Prêt à réserver" (page d'accueil) */
-.cta-band {
-    background: linear-gradient(135deg, #0b1d3a, #16346b); color: #fff;
-    text-align: center; padding: 60px 20px;
-}
-.cta-band h2 { color: #fff; margin-bottom: 12px; }
-.cta-band p { max-width: 600px; margin: 0 auto 24px; color: #dde3ee; }
-
-@media (max-width: 860px) {
-    .resa-layout { grid-template-columns: 1fr; }
-    .resa-summary { position: static; }
-}
-@media (max-width: 480px) {
-    .row2 { grid-template-columns: 1fr; }
-    .resa-form { padding: 18px; }
-    .resa-head h1 { font-size: 26px; }
-    .logo img { height: 48px; }
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
+    position: sticky;
+    top: 20px;
 }
 
-/* Message "Merci" */
+.resa-summary > img {
+    display: block;
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.sum-body {
+    padding: 22px;
+}
+
+.sum-body h3 {
+    color: #641b2e;
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.sum-prix {
+    color: #8b263f;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.sum-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    border-top: 1px solid #eee3e7;
+}
+
+.sum-total {
+    font-size: 18px;
+    color: #641b2e;
+    font-weight: bold;
+}
+
+.sum-note {
+    margin-top: 15px;
+    color: #71676a;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.mobile-summary {
+    display: none;
+}
+
+.btn-submit {
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    background: #641b2e;
+    color: white;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-submit:hover {
+    background: #481322;
+}
+
+.footer {
+    background: #641b2e;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 35px;
+}
+
+.wa-float {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #25d366;
+    color: white;
+    text-decoration: none;
+    font-size: 25px;
+    z-index: 50;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+}
+
+.merci[hidden] {
+    display: none !important;
+}
+
 .merci {
-    position: fixed; inset: 0; background: rgba(11, 29, 58, .75); z-index: 200;
-    display: flex; align-items: center; justify-content: center; padding: 20px;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
 }
-.merci[hidden] { display: none; }
-.merci-box { background: #fff; border-radius: 16px; padding: 32px 26px; max-width: 420px; text-align: center; }
-.merci-ico { font-size: 48px; }
-.merci-box h3 { color: #0b1d3a; font-size: 24px; margin: 6px 0 10px; }
-.merci-box p { color: #555; margin-bottom: 20px; }
+
+.merci-box {
+    width: 100%;
+    max-width: 430px;
+    background: white;
+    border-radius: 14px;
+    padding: 30px;
+    text-align: center;
+}
+
+.merci-ico {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.merci-box h3 {
+    color: #641b2e;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.merci-box p {
+    color: #71676a;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.merci-box .btn {
+    display: inline-block;
+    background: #641b2e;
+    color: white;
+    text-decoration: none;
+    padding: 13px 22px;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 14px 5%;
+    }
+
+    header .container {
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        gap: 18px;
+        padding: 15px 0 5px;
+    }
+
+    .nav.open {
+        display: flex;
+    }
+
+    .resa {
+        padding: 30px 0;
+    }
+
+    .resa > .container {
+        width: 92%;
+    }
+
+    .resa-head h1 {
+        font-size: 26px;
+    }
+
+    .resa-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .resa-layout > .resa-summary {
+        display: none;
+    }
+
+    .resa-form {
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .row2 {
+        grid-template-columns: 1fr;
+    }
+
+    .mobile-summary {
+        display: block;
+        background: #f9f4f6;
+        border: 1px solid #e5d5dc;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .mobile-summary > img {
+        display: block;
+        width: 100%;
+        height: 190px;
+        object-fit: cover;
+    }
+
+    .mobile-summary .sum-body {
+        padding: 18px;
+    }
+
+    .btn-submit {
+        padding: 15px 10px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 400px) {
+    .resa-head h1 {
+        font-size: 24px;
+    }
+
+    .resa-form {
+        padding: 15px;
+    }
+
+    .step-title {
+        font-size: 17px;
+    }
+}

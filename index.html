@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -5,29 +6,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Zwizo Car - Location de voitures à Laâyoune</title>
     <meta name="description" content="Zwizo Car : réservez votre voiture de location à Laâyoune. Prix clairs, confirmation rapide sur WhatsApp et livraison.">
-    <meta name="theme-color" content="#0b1d3a">
+    <meta name="theme-color" content="#7a0f1f">
     <meta name="google-site-verification" content="h1CyG5vmRk23Rm9oQrPdK7776VZzAR-lCiaiJdS-wDQ">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="reservation.css">
     <link rel="icon" href="zwizo-car-high-resolution-logo.png" type="image/png">
 </head>
-
 <body>
     <header>
         <div class="container">
             <a href="#accueil" class="logo">🚙 Zwizo <span>Car</span></a>
-            <nav class="nav" aria-label="Menu principal">
+            <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+            <nav class="nav" id="navMenu">
                 <a href="#accueil">Accueil</a>
                 <a href="#service">Services</a>
-                <a href="#voitures">Nos voitures</a>
-                <a href="reservation.html">Réservation</a>
+                <a href="#voitures">Voitures</a>
+                <a href="#reservation">Réservation</a>
                 <a href="#contacte">Contact</a>
+                <a href="#faq">FAQ</a>
             </nav>
         </div>
     </header>
 
     <section id="accueil" class="hero">
-        <img src="logo-header.png" alt="" class="hero-logo">
         <div class="container hero-content">
             <h1>Louez la voiture idéale avec <span>Zwizo Car</span></h1>
             <p>Des véhicules récents, des prix clairs et raisonnables, et un service rapide à Laâyoune.</p>
@@ -49,7 +50,6 @@
         <div class="container">
             <h2 class="H4">Nos voitures</h2>
             <div class="grid">
-
                 <article class="card car">
                     <div class="media">
                         <img src="peugeo-e-208.jpg" alt="Peugeot 208" loading="lazy">
@@ -84,7 +84,7 @@
                     <div class="info">
                         <h3>Hyundai Tucson 2022</h3>
                         <p>5 places · Automatique · Diesel</p>
-                        <p class="price">700 DH<small>/jour</small></p>
+                        <p class="price">450 DH<small>/jour</small></p>
                         <a href="reservation.html?voiture=Hyundai%20Tucson%202022" class="btn">Réserver</a>
                     </div>
                 </article>
@@ -105,7 +105,7 @@
                 <article class="card car">
                     <div class="media">
                         <img src="clio.jpg" alt="Renault Clio 5" loading="lazy">
-                        <video src="clio5.mp4" muted loop playsinline preload="metadata"></video>
+                        <video src="CLIO5.mp4" muted loop playsinline preload="metadata"></video>
                     </div>
                     <div class="info">
                         <h3>Clio 5</h3>
@@ -114,7 +114,6 @@
                         <a href="reservation.html?voiture=Clio%205" class="btn">Réserver</a>
                     </div>
                 </article>
-
             </div>
         </div>
     </section>
@@ -127,6 +126,80 @@
             <div class="card service"><span>3️⃣</span><h3>Livraison</h3><p>La voiture vous est remise avec le contrat de location.</p></div>
         </div>
     </section>
+
+<section class="faq-section" id="faq">
+    <div class="container">
+        <div class="faq-heading">
+            <span class="faq-subtitle">BESOIN D'AIDE ?</span>
+            <h2>Questions fréquentes</h2>
+            <p>Retrouvez les réponses aux questions les plus posées.</p>
+        </div>
+
+        <div class="faq-list">
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    Comment réserver une voiture ?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Choisissez votre voiture, remplissez le formulaire de réservation et envoyez votre demande sur WhatsApp. Nous vous contacterons pour confirmer la disponibilité.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    Quels documents sont nécessaires ?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Les documents nécessaires sont à confirmer avec notre équipe selon votre situation et les conditions de location.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    Est-ce que la livraison est disponible ?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Contactez-nous sur WhatsApp pour vérifier les possibilités de livraison et les zones disponibles.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    Comment connaître le prix de location ?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Les prix journaliers sont affichés sur notre site. Le montant final dépend de la voiture et de la durée de location.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    Puis-je modifier ma réservation ?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Oui, contactez-nous sur WhatsApp le plus tôt possible pour demander une modification de votre réservation.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    Comment confirmer ma réservation ?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Après l'envoi de votre demande, notre équipe vous contactera sur WhatsApp pour confirmer les détails et la disponibilité.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
 
     <section id="reservation" class="cta-band">
         <div class="container">
