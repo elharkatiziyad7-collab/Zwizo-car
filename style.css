@@ -59,9 +59,11 @@ header .container {
 }
 
 .logo img {
-    height: 56px;
-    width: auto;
     display: block;
+    width: auto;
+    height: 52px;
+    max-width: 170px;
+    object-fit: contain;
 }
 
 .nav {
@@ -91,47 +93,6 @@ header .container {
     padding: 5px 13px;
     border-radius: 7px;
     cursor: pointer;
-}
-
-.hero {
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(rgba(74, 0, 16, .82), rgba(74, 0, 16, .82)), url("berline.svg") center/cover no-repeat;
-    color: #fff;
-    text-align: center;
-    padding: 90px 20px;
-}
-
-.hero-content {
-    position: relative;
-    z-index: 1;
-}
-
-.hero h1 {
-    font-size: 42px;
-    margin-bottom: 15px;
-}
-
-.hero h1 span {
-    color: #d9a0aa;
-}
-
-.hero p {
-    font-size: 19px;
-    margin-bottom: 30px;
-}
-
-.btn {
-    display: inline-block;
-    background: #800020;
-    color: #fff;
-    padding: 12px 28px;
-    border: none;
-    border-radius: 6px;
-    font-weight: bold;
-    font-size: 16px;
-    cursor: pointer;
-    transition: .3s;
 }
 
 .btn:hover {
@@ -392,112 +353,6 @@ section h2 {
     z-index: 50;
 }
 
-@media (max-width: 768px) {
-    html {
-        scroll-padding-top: 90px;
-    }
-
-    header .container {
-        flex-direction: row;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 10px;
-    }
-
-    .menu-toggle {
-        display: block;
-    }
-
-    .nav {
-        display: none;
-        flex-direction: column;
-        width: 100%;
-        gap: 0;
-        background: #4a0010;
-        border-radius: 10px;
-        overflow: hidden;
-    }
-
-    .nav.open {
-        display: flex;
-    }
-
-    .nav a {
-        width: 100%;
-        text-align: center;
-        padding: 13px;
-        border-bottom: 1px solid #71303e;
-        font-size: 15px;
-    }
-
-    .nav a:hover {
-        background: #800020;
-        color: #fff;
-    }
-
-    .hero {
-        padding: 70px 20px;
-    }
-
-    .hero h1 {
-        font-size: 30px;
-    }
-
-    .hero p {
-        font-size: 16px;
-    }
-
-    .section {
-        padding: 40px 0;
-    }
-
-    section h2 {
-        font-size: 24px;
-        margin-bottom: 28px;
-    }
-
-    .footer-container {
-        grid-template-columns: 1fr;
-        text-align: center;
-    }
-}
-
-@media (max-width: 480px) {
-    .hero h1 {
-        font-size: 26px;
-    }
-
-    .btn {
-        width: 100%;
-        text-align: center;
-    }
-
-    .car .media {
-        height: 170px;
-    }
-
-    .form {
-        padding: 16px;
-    }
-
-    .logo img {
-        height: 48px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-        transition-duration: .01ms !important;
-        animation-duration: .01ms !important;
-    }
-}
-
 .faq-section {
     padding: 80px 6%;
     background: #f8f5f6;
@@ -592,7 +447,275 @@ section h2 {
     outline-offset: -3px;
 }
 
+/* HERO SECTION */
+
+.hero {
+    position: relative;
+    min-height: 680px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding: 60px 0 130px;
+    color: #fff;
+    background:
+        linear-gradient(90deg, rgba(45, 0, 12, .94), rgba(45, 0, 12, .65) 45%, rgba(45, 0, 12, .08)),
+        url("Dacia\ Duster\ au\ coucher\ du\ soleil\ désertique.png") center center / cover no-repeat;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(45, 0, 12, .35), transparent 45%);
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.hero-text {
+    max-width: 600px;
+}
+
+.hero-location {
+    display: inline-block;
+    color: #ffc0ce;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.hero-text h1 {
+    font-size: clamp(38px, 5vw, 65px);
+    line-height: 1.12;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.hero-text h1 span {
+    display: block;
+    color: #ed1745;
+}
+
+.hero-text p {
+    font-size: 19px;
+    line-height: 1.7;
+    color: #fff;
+    max-width: 470px;
+    margin-bottom: 30px;
+}
+
+.hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 22px;
+    padding: 16px 28px;
+    background: #a9002d;
+    color: white;
+    border-radius: 50px;
+    font-size: 17px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.hero-btn:hover {
+    background: #d20b3e;
+    transform: translateY(-3px);
+}
+
+.hero-btn span {
+    font-size: 23px;
+}
+
+.hero-features {
+    position: absolute;
+    z-index: 3;
+    bottom: 22px;
+    left: 5%;
+    width: 90%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: rgba(65, 0, 18, .9);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 18px;
+    padding: 15px 8px;
+}
+
+.hero-feature {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 8px;
+    border-right: 1px solid rgba(255,255,255,.3);
+}
+
+.hero-feature:last-child {
+    border-right: none;
+}
+
+.hero-feature span {
+    color: #ff496b;
+    font-size: 29px;
+    font-weight: bold;
+}
+
+.hero-feature p {
+    color: white;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .hero {
+        min-height: 650px;
+        background-position: 60% center;
+    }
+
+    .hero-text {
+        max-width: 500px;
+    }
+
+    .hero-features {
+        left: 3%;
+        width: 94%;
+    }
+
+    .hero-feature {
+        gap: 6px;
+    }
+
+    .hero-feature p {
+        font-size: 11px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    html {
+        scroll-padding-top: 90px;
+    }
+
+    header .container {
+        flex-direction: row;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        gap: 0;
+        background: #4a0010;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .nav.open {
+        display: flex;
+    }
+
+    .nav a {
+        width: 100%;
+        text-align: center;
+        padding: 13px;
+        border-bottom: 1px solid #71303e;
+        font-size: 15px;
+    }
+
+    .nav a:hover {
+        background: #800020;
+        color: #fff;
+    }
+
+    .section {
+        padding: 40px 0;
+    }
+
+    section h2 {
+        font-size: 24px;
+        margin-bottom: 28px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+}
+
 @media (max-width: 600px) {
+    .hero {
+        min-height: 760px;
+        align-items: flex-start;
+        padding: 75px 0 230px;
+        background:
+            linear-gradient(180deg, rgba(45,0,12,.88), rgba(45,0,12,.35)),
+            url("dacia-desert.jpg") 65% center / cover no-repeat;
+    }
+
+    .hero-content {
+        padding: 0;
+    }
+
+    .hero-location {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .hero-text h1 {
+        font-size: 39px;
+    }
+
+    .hero-text p {
+        font-size: 16px;
+    }
+
+    .hero-btn {
+        padding: 14px 22px;
+        font-size: 15px;
+    }
+
+    .hero-features {
+        left: 4%;
+        width: 92%;
+        bottom: 15px;
+        grid-template-columns: repeat(2, 1fr);
+        padding: 10px 5px;
+    }
+
+    .hero-feature {
+        justify-content: flex-start;
+        border-right: none;
+        padding: 10px 6px;
+    }
+
+    .hero-feature:nth-child(odd) {
+        border-right: 1px solid rgba(255,255,255,.25);
+    }
+
+    .hero-feature span {
+        font-size: 23px;
+    }
+
+    .hero-feature p {
+        font-size: 11px;
+    }
+
     .faq-section {
         padding: 55px 5%;
     }
@@ -608,5 +731,98 @@ section h2 {
 
     .faq-answer p {
         font-size: 14px;
+    }
+
+    .logo img {
+        height: 48px;
+    }
+
+    .car .media {
+        height: 170px;
+    }
+
+    .form {
+        padding: 16px;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+        border: 2px solid black;
+    }
+}
+button,
+.btn,
+.hero-btn {
+    background-color: #7d172b;
+    color: #ffffff;
+    border: 1px solid #7d172b;
+    border-radius: 12px;
+    padding: 14px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    min-height: 38px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover,
+.btn:hover,
+.hero-btn:hover {
+    background-color: #5c1020;
+    border-color: #5c1020;
+    color: #ffffff;
+}
+.car {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.car .info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.car .info .btn {
+    width: 100%;
+    min-height: 48px;
+    margin-top: auto;
+    padding: 13px 20px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #7a0f1f;
+    border-radius: 12px;
+    background-color: #7a0f1f;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+}
+
+.car .info .btn:hover {
+    background-color: #5c0b18;
+    border-color: #5c0b18;
+}
+@media (max-width: 480px) {
+    .hero-text h1 {
+        font-size: 34px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
     }
 }

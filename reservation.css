@@ -28,11 +28,11 @@ header .container {
 
 .logo img {
     display: block;
+    width: auto;
+    height: 52px;
     max-width: 170px;
-    max-height: 55px;
     object-fit: contain;
 }
-
 .nav {
     display: flex;
     align-items: center;
