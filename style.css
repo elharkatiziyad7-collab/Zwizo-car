@@ -199,7 +199,7 @@ section h2 {
 .price {
     font-size: 20px;
     font-weight: bold;
-    color: #800020 !important;
+    color: #000000 !important;
     margin: 8px 0 12px;
 }
 
@@ -837,4 +837,261 @@ button:hover,
     .hero-content {
         min-height: 450px;
     }
+}
+
+
+/* =====================================
+   ZWIZO CAR - NEW VEHICLE CARD DESIGN
+===================================== */
+
+#voitures .cars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    max-width: 1150px;
+    align-items: stretch;
+}
+
+#voitures .car {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #fff;
+    border: 1px solid #eee5e7;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(74, 0, 16, .07);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+#voitures .car:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(74, 0, 16, .14);
+}
+
+/* IMAGE AND VIDEO */
+
+#voitures .car .media {
+    position: relative;
+    width: 100%;
+    height: 225px;
+    overflow: hidden;
+    background: #eee;
+}
+
+#voitures .car .media img,
+#voitures .car .media video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#voitures .car .media video {
+    opacity: 0;
+    transition: opacity .3s ease;
+}
+
+#voitures .car .media.playing video {
+    opacity: 1;
+}
+
+/* CARD INFORMATION */
+
+#voitures .car .info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 20px;
+    gap: 17px;
+}
+
+/* CAR TITLE */
+
+#voitures .car-title {
+    border-bottom: 1px solid #eee8e9;
+    padding-bottom: 13px;
+}
+
+#voitures .car-title .car-category {
+    display: inline-block;
+    color: #8b263e;
+    background: #f8edef;
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 7px;
+}
+
+#voitures .car-title h3 {
+    color: #4a0010;
+    font-size: 21px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* SPECIFICATIONS GRID */
+
+#voitures .car-specs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+#voitures .spec-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    padding: 11px 9px;
+    background: #faf7f8;
+    border: 1px solid #f0e8ea;
+    border-radius: 9px;
+}
+
+#voitures .spec-item > span {
+    font-size: 21px;
+    flex-shrink: 0;
+}
+
+#voitures .spec-item div {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+#voitures .spec-item small {
+    color: #999;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+#voitures .spec-item strong {
+    color: #4a0010;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* PRICE AND RESERVATION */
+
+#voitures .car-bottom {
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 1px solid #eee8e9;
+}
+
+#voitures .car-price {
+    margin-bottom: 14px;
+}
+
+#voitures .car-price > small {
+    display: block;
+    color: #888;
+    font-size: 12px;
+    margin-bottom: 3px;
+}
+
+#voitures .car-price > div {
+    color: #7a0f1f;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+#voitures .car-price > div span {
+    color: #888;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* RESERVE BUTTON */
+
+#voitures .car-bottom .btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 49px;
+    padding: 12px 17px;
+    background: #7a0f1f;
+    color: #fff;
+    border: 1px solid #7a0f1f;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .3s ease;
+}
+
+#voitures .car-bottom .btn span {
+    font-size: 21px;
+}
+
+#voitures .car-bottom .btn:hover {
+    background: #4a0010;
+    border-color: #4a0010;
+    transform: none;
+}
+
+/* TABLET */
+
+@media (max-width: 950px) {
+    #voitures .cars-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    #voitures .cars-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    #voitures .car .media {
+        height: 220px;
+    }
+
+    #voitures .car .info {
+        padding: 17px;
+        gap: 14px;
+    }
+
+    #voitures .car-title h3 {
+        font-size: 20px;
+    }
+}
+.car {
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    transition: all 0.3s ease;
+}
+
+.car:hover {
+    transform: translateY(-8px);
+    background: #fff0f3;
+    border-color: #800020;
+    box-shadow: 0 12px 28px rgba(128, 0, 32, 0.2);
+}
+
+.car:hover .car-title h3 {
+    color: #800020;
+}
+
+.car:hover .spec-item {
+    background: #ffffff;
+    border-color: #e8bdc7;
+}#voitures .card.car:hover {
+    background-color: #ffe6ec !important;
+    border: 2px solid #800020 !important;
+    box-shadow: 0 12px 30px rgba(128, 0, 32, 0.25) !important;
+}
+
+#voitures .card.car:hover .info {
+    background-color: #bd556d !important;
 }
